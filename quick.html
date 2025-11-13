@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Sort</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Quick Sort Visualization</h1></header>
+  <main>
+    <div class="bars-container" id="bars"></div>
+    <div style="text-align:center;">
+      <button onclick="generateBars()">Generate New Bars</button>
+      <button onclick="quickSort(0, bars.length - 1)">Sort</button><br>
+      <a href="index.html" class="back">← Back to Home</a>
+    </div>
+  </main>
+  <footer><p>© 2025 Algorithm Visualizer. All rights reserved.</p></footer>
+
+  <script>
+    const barsContainer = document.getElementById('bars');
+    let bars = [];
+
+    function generateBars() {
+      barsContainer.innerHTML = '';
+      bars = [];
+      for (let i = 0; i < 25; i++) {
+        const value = Math.floor(Math.random() * 100) + 10;
+        const bar = document.createElement('div');
+        bar.classList.add('bar');
+        bar.style.height = `${value * 2}px`;
+        barsContainer.appendChild(bar);
+        bars.push(bar);
+      }
+    }
+
+    async function partition(low, high) {
+      const pivotHeight = parseInt(bars[high].style.height);
+      let i = low - 1;
+      for (let j = low; j < high; j++) {
+        bars[j].classList.add('active');
+        if (parseInt(bars[j].style.height) < pivotHeight) {
+          i++;
+          await swapBars(bars[i], bars[j]);
+        }
+        bars[j].classList.remove('active');
+      }
+      await swapBars(bars[i + 1], bars[high]);
+      return i + 1;
+    }
+
+    async function quickSort(low, high) {
+      if (low < high) {
+        const pi = await partition(low, high);
+        await quickSort(low, pi - 1);
+        await quickSort(pi + 1, high);
+      }
+    }
+
+    function swapBars(bar1, bar2) {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          const temp = bar1.style.height;
+          bar1.style.height = bar2.style.height;
+          bar2.style.height = temp;
+          resolve();
+        }, 100);
+      });
+    }
+
+    generateBars();
+  </script>
+  <div class="pseudocode-box">
+  <h3>Quick Sort Pseudocode</h3>
+  <pre>
+function quickSort(A, low, high):
+    if low < high:
+        pivot = partition(A, low, high)
+        quickSort(A, low, pivot - 1)
+        quickSort(A, pivot + 1, high)
+  </pre>
+</div>
+<footer>
+  <p>© 2025 Algorithm Visualizer. All Rights Reserved.</p>
+
+  <div class="social-icons">
+    <a href="https://github.com/yourusername" target="_blank" title="GitHub">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub">
+    </a>
+    <a href="https://linkedin.com/in/yourusername" target="_blank" title="LinkedIn">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn">
+    </a>
+    <a href="https://twitter.com/yourusername" target="_blank" title="Twitter">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="Twitter/X">
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>

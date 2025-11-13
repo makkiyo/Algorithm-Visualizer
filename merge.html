@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge Sort</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Merge Sort Visualization</h1></header>
+  <main>
+    <div class="bars-container" id="bars"></div>
+    <div style="text-align:center;">
+      <button onclick="generateBars()">Generate New Bars</button>
+      <button onclick="mergeSort(0, bars.length - 1)">Sort</button><br>
+      <a href="index.html" class="back">← Back to Home</a>
+    </div>
+  </main>
+  <footer><p>© 2025 Algorithm Visualizer. All rights reserved.</p></footer>
+
+  <script>
+    const barsContainer = document.getElementById('bars');
+    let bars = [];
+
+    function generateBars() {
+      barsContainer.innerHTML = '';
+      bars = [];
+      for (let i = 0; i < 25; i++) {
+        const value = Math.floor(Math.random() * 100) + 10;
+        const bar = document.createElement('div');
+        bar.classList.add('bar');
+        bar.style.height = `${value * 2}px`;
+        barsContainer.appendChild(bar);
+        bars.push(bar);
+      }
+    }
+
+    async function mergeSort(l, r) {
+      if (l >= r) return;
+      const m = Math.floor((l + r) / 2);
+      await mergeSort(l, m);
+      await mergeSort(m + 1, r);
+      await merge(l, m, r);
+    }
+
+    async function merge(l, m, r) {
+      const left = bars.slice(l, m + 1);
+      const right = bars.slice(m + 1, r + 1);
+      let i = 0, j = 0, k = l;
+
+      while (i < left.length && j < right.length) {
+        bars[k].classList.add('active');
+        if (parseInt(left[i].style.height) <= parseInt(right[j].style.height)) {
+          bars[k].style.height = left[i].style.height;
+          i++;
+        } else {
+          bars[k].style.height = right[j].style.height;
+          j++;
+        }
+        await sleep(100);
+        bars[k].classList.remove('active');
+        k++;
+      }
+      while (i < left.length) {
+        bars[k++].style.height = left[i++].style.height;
+        await sleep(100);
+      }
+      while (j < right.length) {
+        bars[k++].style.height = right[j++].style.height;
+        await sleep(100);
+      }
+    }
+
+    function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+    generateBars();
+  </script>
+  <div class="pseudocode-box">
+  <h3>Merge Sort Pseudocode</h3>
+  <pre>
+function mergeSort(A):
+    if length(A) > 1:
+        mid = len(A) / 2
+        left = A[0..mid]
+        right = A[mid..end]
+        mergeSort(left)
+        mergeSort(right)
+        merge(left, right, A)
+  </pre>
+</div>
+<footer>
+  <p>© 2025 Algorithm Visualizer. All Rights Reserved.</p>
+
+  <div class="social-icons">
+    <a href="https://github.com/makkiyo" target="_blank" title="GitHub">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub">
+    </a>
+    <a href="www.linkedin.com/in/mark-joseph-romualdo-000708206" target="_blank" title="LinkedIn">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn">
+    </a>
+    <a href="https://twitter.com/yourusername" target="_blank" title="Twitter">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="Twitter/X">
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>

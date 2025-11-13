@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <h1>Algorithm Visualizer</h1>
+    <p>Click any algorithm to see it in action!</p>
+  </header>
+
+  <main class="algorithms-container">
+  <a href="bubble.html" class="algorithm-card">
+    <h2>Bubble Sort</h2>
+    <p>Sort numbers by comparing and swapping.</p>
+  </a>
+  <a href="quick.html" class="algorithm-card">
+    <h2>Quick Sort</h2>
+    <p>Fast divide-and-conquer sorting algorithm.</p>
+  </a>
+  <a href="merge.html" class="algorithm-card">
+    <h2>Merge Sort</h2>
+    <p>Efficient sorting by merging sorted halves.</p>
+  </a>
+  <a href="dijkstra.html" class="algorithm-card">
+    <h2>Dijkstra’s Algorithm</h2>
+    <p>Find shortest path in a weighted graph.</p>
+  </a>
+</main>
+
+
+  <footer>
+    <p>© 2025 Algorithm Visualizer. All Rights Reserved.</p>
+    <div class="social-icons">
+      <a href="https://github.com/yourusername" target="_blank">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub">
+      </a>
+      <a href="https://linkedin.com/in/yourusername" target="_blank">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn">
+      </a>
+      <a href="https://twitter.com/yourusername" target="_blank">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="Twitter/X">
+      </a>
+    </div>
+  </footer>
+  <script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.radius = Math.random() * 2 + 1;
+    this.speedX = (Math.random() - 0.5) * 1.5;
+    this.speedY = (Math.random() - 0.5) * 1.5;
+    this.color = 'rgba(34, 198, 243, 0.7)';
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+const particles = [];
+for (let i=0; i<100; i++) particles.push(new Particle());
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
