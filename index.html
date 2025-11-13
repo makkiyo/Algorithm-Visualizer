@@ -48,7 +48,7 @@
       </a>
     </div>
   </footer>
-  <script>
+<script>
 const canvas = document.getElementById('bg-canvas');
 const ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
@@ -66,7 +66,7 @@ class Particle {
     this.radius = Math.random() * 2 + 1;
     this.speedX = (Math.random() - 0.5) * 1.5;
     this.speedY = (Math.random() - 0.5) * 1.5;
-    this.color = 'rgba(34, 198, 243, 0.7)';
+    this.color = 'rgba(34, 198, 243, 0.7)'; // cyan glow
   }
   update() {
     this.x += this.speedX;
@@ -83,19 +83,41 @@ class Particle {
 }
 
 const particles = [];
-for (let i=0; i<100; i++) particles.push(new Particle());
+for (let i = 0; i < 100; i++) particles.push(new Particle());
 
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw particles
   particles.forEach(p => {
     p.update();
     p.draw();
   });
+
+  // Draw connecting lines
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      let dx = particles[i].x - particles[j].x;
+      let dy = particles[i].y - particles[j].y;
+      let distance = Math.sqrt(dx*dx + dy*dy);
+      if (distance < 120) { // max distance to connect
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(34, 198, 243, ${1 - distance/120})`; // fade effect
+        ctx.lineWidth = 1;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
   requestAnimationFrame(animate);
 }
 
 animate();
 </script>
 
+
 </body>
 </html>
+
